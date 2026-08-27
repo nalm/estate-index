@@ -8,6 +8,7 @@ import IndicatorNode from './components/IndicatorNode.jsx'
 import FilterBar from './components/FilterBar.jsx'
 import Legend from './components/Legend.jsx'
 import SidePanel from './components/SidePanel.jsx'
+import DataPanel from './components/DataPanel.jsx'
 import PolicyTimeline from './components/PolicyTimeline.jsx'
 import { LAYER_META, LAYER_ORDER } from './lib/layers.js'
 import { DEFAULT_REGION } from './lib/regions.js'
@@ -25,6 +26,7 @@ function Flow() {
   const [activeLayers, setActiveLayers] = useState(new Set(LAYER_ORDER))
   const [feedbackOnly, setFeedbackOnly] = useState(false)
   const [layoutMode, setLayoutMode] = useState('auto') // 'auto' | 'original'
+  const [showData, setShowData] = useState(false)
   const [showTimeline, setShowTimeline] = useState(true)
 
   const toggleLayer = useCallback((key) => {
@@ -137,6 +139,7 @@ function Flow() {
         onFit={onFit}
         generatedAt={snapshot?.generatedAt || '로딩...'}
         statusCounts={statusCounts}
+        onOpenData={() => setShowData(true)}
       />
       <div className="relative flex-1">
         <ReactFlow
@@ -164,6 +167,9 @@ function Flow() {
             onClose={() => setSelectedId(null)}
             onSelectNode={(id) => setSelectedId(id)}
           />
+        )}
+        {showData && snapshot && (
+          <DataPanel indicators={indicators} snapshot={snapshot} onClose={() => setShowData(false)} />
         )}
       </div>
       {showTimeline && snapshot?.policyEvents && (

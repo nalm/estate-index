@@ -9,7 +9,7 @@ export default function FilterBar({
   feedbackOnly, setFeedbackOnly,
   layoutMode, setLayoutMode,
   showTimeline, setShowTimeline,
-  onFit, generatedAt, statusCounts,
+  onFit, generatedAt, statusCounts, onOpenData,
 }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white/95 px-3 py-1.5 backdrop-blur md:gap-x-4 md:gap-y-2 md:px-4 md:py-2">
@@ -110,7 +110,16 @@ export default function FilterBar({
         화면 맞춤
       </button>
 
-      <span className="ml-auto hidden text-[11px] text-slate-400 sm:inline">기준: {generatedAt}</span>
+      {/* 데이터 현황·갱신 안내. 기준일 자체를 진입점으로 삼아 바를 더 늘리지 않는다. */}
+      <button
+        onClick={onOpenData}
+        title="데이터 현황 · 갱신 방법"
+        className="ml-auto flex items-center gap-1 rounded border border-slate-300 px-2 py-1 text-[11px] text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+      >
+        <span className="hidden sm:inline">기준: {generatedAt}</span>
+        <span className="sm:hidden">데이터</span>
+        <span className="text-slate-400">▾</span>
+      </button>
     </div>
   )
 }

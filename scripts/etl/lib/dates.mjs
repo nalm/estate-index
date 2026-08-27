@@ -17,7 +17,9 @@ export function monthRange(endYear, endMonth1, count) {
 export const toYYYYMM = (ym) => ym.replace('-', '')
 export const fromYYYYMM = (s) => `${s.slice(0, 4)}-${s.slice(4, 6)}`
 
-// 최근 5년(60개월) 기본 범위. 확정월은 refresh 실행 시점 기준으로 조정.
-export function defaultMonths(endYear = 2026, endMonth1 = 7, count = 60) {
-  return monthRange(endYear, endMonth1, count)
+// 최근 5년(60개월) 기본 범위 — 실행 시점의 당월까지.
+// 하드코딩하면 시간이 지나도 축이 고정돼 새 달 데이터가 들어올 자리가 없다.
+// 당월은 대부분 아직 미발표라 비어 있지만, 발표되는 즉시 다음 refresh에 채워진다.
+export function defaultMonths(count = 60, now = new Date()) {
+  return monthRange(now.getFullYear(), now.getMonth() + 1, count)
 }
