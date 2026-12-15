@@ -29,15 +29,23 @@
     const prior = localStorage.getItem(cfPreference);
     cfAllowed = prior === 'yes' || (prior === null && [null, 'yes'].includes(localStorage.getItem(preference)));
   } catch { /* Do not override an unreadable opt-out. */ }
-  const cfSource = 'https://static.cloudflareinsights.com/beacon.min.js';
-  if (cfAllowed && !location.search && !location.hash && window.top === window &&
-      !document.querySelector('script[src^="' + cfSource + '"]')) {
-    const beacon = document.createElement('script');
-    beacon.defer = true;
-    beacon.src = cfSource;
-    beacon.referrerPolicy = 'no-referrer';
-    beacon.dataset.cfBeacon = JSON.stringify({ token: '7c3a05eec8a74ca3bfe77358eabf578c', spa: false });
-    document.head.appendChild(beacon);
+  if (cfAllowed) {
+    if (!location.search && !location.hash && window.top === window &&
+        !window.__nalmCounted && !document.prerendering && typeof fetch === 'function') {
+      window.__nalmCounted = true;
+      let visit = 1;
+      try {
+        if (document.referrer && new URL(document.referrer).hostname === location.hostname) visit = 0;
+      } catch {}
+      try {
+        fetch('https://nalm-work-stats.nalm.workers.dev/collect', {
+          method: 'POST', credentials: 'omit', mode: 'cors', redirect: 'error',
+          referrerPolicy: 'no-referrer', keepalive: true, cache: 'no-store',
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({s: 'estate-index', v: visit})
+        }).catch(() => {});
+      } catch {}
+    }
   }
 
   const settings = document.createElement('details');
