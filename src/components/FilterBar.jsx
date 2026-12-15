@@ -14,7 +14,7 @@ export default function FilterBar({
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-200 bg-white/95 px-3 py-1.5 backdrop-blur md:gap-x-4 md:gap-y-2 md:px-4 md:py-2">
       <div className="flex items-center gap-2">
-        <span className="text-sm font-bold text-slate-800">부동산 지표 지도</span>
+        <h1 className="text-sm font-bold text-slate-800">부동산 지표 지도</h1>
         {statusCounts && (
           <div className="hidden items-center gap-1 sm:flex">
             {STATUS_ORDER.filter((k) => statusCounts[k] > 0).map((k) => {
